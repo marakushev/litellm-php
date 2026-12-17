@@ -10,7 +10,7 @@ PHP **8.2+**, Symfony **7.4 / 8.x**. This is a community project, not an officia
 | `litellm-php/client` | Chat completions, SSE streaming, tool calls, structured output parameters, embeddings and models |
 | `litellm-php/symfony-bundle` | Configuration, dependency injection and named clients |
 
-**Release status:** The 0.1.0 source is available here. The Composer packages are pending publication on Packagist. Package names are provisional until the repository owner reserves them. No Flex recipe is published; register the Bundle manually.
+**Release status:** Download the client and Symfony Bundle archives from [GitHub Releases](https://github.com/marakushev/litellm-php/releases/tag/v0.1.0). The Composer packages are pending publication on Packagist. Package names are provisional until the repository owner reserves them. No Flex recipe is published; register the Bundle manually.
 
 ## Develop locally
 
