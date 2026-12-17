@@ -10,7 +10,23 @@ PHP **8.2+**, Symfony **7.4 / 8.x**. This is a community project, not an officia
 | `litellm-php/client` | Chat completions, SSE streaming, tool calls, structured output parameters, embeddings and models |
 | `litellm-php/symfony-bundle` | Configuration, dependency injection and named clients |
 
-**Release status:** Download the client and Symfony Bundle archives from [GitHub Releases](https://github.com/marakushev/litellm-php/releases/tag/v0.1.0). The Composer packages are pending publication on Packagist. Package names are provisional until the repository owner reserves them. No Flex recipe is published; register the Bundle manually.
+**Release status:** Download the client and Symfony Bundle archives from [GitHub Releases](https://github.com/marakushev/litellm-php/releases/tag/v0.1.0). Both packages are available on Packagist. No Flex recipe is published; register the Bundle manually.
+
+## Install from Packagist
+
+For standalone PHP:
+
+```sh
+composer require 'litellm-php/client:^0.1'
+```
+
+For Symfony, install the Bundle. Composer installs the client as a dependency.
+
+```sh
+composer require 'litellm-php/symfony-bundle:^0.1'
+```
+
+[PHP client on Packagist](https://packagist.org/packages/litellm-php/client) · [Symfony Bundle on Packagist](https://packagist.org/packages/litellm-php/symfony-bundle)
 
 ## Develop locally
 
@@ -21,7 +37,7 @@ composer check
 
 The root Composer project installs both packages through local path repositories. Commit `composer.lock` with the eventual first commit for reproducible development. Consumers of the library resolve their own dependency versions.
 
-## Install in another project before publication
+## Install a local development checkout
 
 Add a path repository pointing to your checkout's packages (replace the path):
 
@@ -54,7 +70,7 @@ For Symfony:
 composer require 'litellm-php/symfony-bundle:^0.1@dev'
 ```
 
-After the packages are published, the path repository is unnecessary and the constraints become `^0.1`.
+Use these path repositories when testing local changes to the library.
 
 ## Plain PHP
 

@@ -9,7 +9,23 @@
 | `litellm-php/client` | Чат, потоковые ответы по SSE, вызовы инструментов, структурированный вывод, эмбеддинги и список моделей |
 | `litellm-php/symfony-bundle` | Конфигурация, внедрение зависимостей и именованные клиенты |
 
-Архивы клиента и Symfony Bundle доступны в [релизе v0.1.0 на GitHub](https://github.com/marakushev/litellm-php/releases/tag/v0.1.0). Публикация пакетов на Packagist впереди. Имена пакетов предварительные. Bundle регистрируется вручную.
+Архивы клиента и Symfony Bundle доступны в [релизе v0.1.0 на GitHub](https://github.com/marakushev/litellm-php/releases/tag/v0.1.0). Оба пакета доступны на Packagist. Bundle регистрируется вручную.
+
+## Установка с Packagist
+
+Для проекта на PHP установите клиент.
+
+```sh
+composer require 'litellm-php/client:^0.1'
+```
+
+Для Symfony установите Bundle. Composer установит клиент как зависимость.
+
+```sh
+composer require 'litellm-php/symfony-bundle:^0.1'
+```
+
+[PHP-клиент на Packagist](https://packagist.org/packages/litellm-php/client) · [Symfony Bundle на Packagist](https://packagist.org/packages/litellm-php/symfony-bundle)
 
 ## Разработка в этом репозитории
 
@@ -20,7 +36,7 @@ composer check
 
 Корневой проект Composer подключает оба пакета из каталога `packages/`. Версии зависимостей для разработки зафиксированы в `composer.lock`. При установке библиотеки в другой проект Composer подбирает зависимости с учётом его ограничений.
 
-## Установка в другой проект до публикации
+## Установка из локальной копии репозитория
 
 Добавьте в `composer.json` проекта локальный репозиторий Composer. Замените путь на абсолютный путь к каталогу `packages/` в вашей копии репозитория.
 
@@ -53,7 +69,7 @@ composer require 'litellm-php/client:^0.1@dev'
 composer require 'litellm-php/symfony-bundle:^0.1@dev'
 ```
 
-После публикации пакетов можно будет устанавливать их через Packagist с ограничением версии `^0.1`.
+Этот способ пригодится для проверки локальных изменений библиотеки.
 
 ## Использование в PHP
 
