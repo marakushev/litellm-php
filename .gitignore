@@ -1,0 +1,7 @@
+/vendor/
+/.phpunit.cache/
+/.phpstan/
+/.env.local
+/.idea/
+.DS_Store
+/dist/

@@ -1,0 +1,17 @@
+model_list:
+  - model_name: assistant
+    litellm_params:
+      model: openai/gpt-4o
+      api_base: http://upstream:8080/v1
+      api_key: fixture-key
+  - model_name: embeddings
+    litellm_params:
+      model: openai/text-embedding-3-small
+      api_base: http://upstream:8080/v1
+      api_key: fixture-key
+litellm_settings:
+  num_retries: 0
+  request_timeout: 15
+  telemetry: false
+general_settings:
+  master_key: sk-integration-only-not-a-secret

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="LiteLLM">
+    <file>packages</file>
+    <file>examples</file>
+    <file>tests/integration/ProxyTest.php</file>
+    <file>tools</file>
+    <rule ref="PSR12"><exclude name="Generic.Files.LineLength"/></rule>
+    <arg name="colors"/>
+</ruleset>

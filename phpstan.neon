@@ -1,0 +1,9 @@
+parameters:
+    level: 6
+    treatPhpDocTypesAsCertain: false
+    # Generator consumers may change stream state between yields.
+    rememberPossiblyImpureFunctionValues: false
+    paths:
+        - packages/client/src
+        - packages/bundle/src
+    tmpDir: .phpstan

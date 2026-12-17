@@ -1,0 +1,42 @@
+name: Build release artifacts
+
+on:
+  push:
+    tags: ['v0.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version without v prefix'
+        required: true
+        default: '0.1.0'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: ctype, curl, dom, mbstring, xml, xmlwriter
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer check
+      - name: Prepare packages
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          version="${INPUT_VERSION:-${RELEASE_TAG#v}}"
+          php tools/build-release.php "$version"
+          tar -czf dist/litellm-client.tar.gz -C dist/client .
+          tar -czf dist/litellm-symfony-bundle.tar.gz -C dist/bundle .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composer-packages
+          path: dist/*.tar.gz
+          if-no-files-found: error

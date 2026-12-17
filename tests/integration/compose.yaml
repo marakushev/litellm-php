@@ -1,0 +1,37 @@
+name: litellm-php-integration
+
+# Verified LiteLLM 1.113.2, pinned multi-platform image index.
+x-litellm-image: &litellm-image ghcr.io/berriai/litellm@sha256:c4f105ce8091b5db83d35af2a6774002e446ee72b5969761be475cb9f096993a
+
+services:
+  upstream:
+    image: *litellm-image
+    init: true
+    entrypoint: [python, /fixtures/upstream.py]
+    volumes:
+      - ./upstream.py:/fixtures/upstream.py:ro
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  proxy:
+    image: *litellm-image
+    init: true
+    command: [--config, /fixtures/proxy.yaml, --port, '4000', --num_workers, '1']
+    volumes:
+      - ./proxy.yaml:/fixtures/proxy.yaml:ro
+    environment:
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      LITELLM_TELEMETRY: 'False'
+    ports:
+      - '127.0.0.1:14000:4000'
+    depends_on:
+      upstream:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 50
